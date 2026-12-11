@@ -1,33 +1,33 @@
 
-export type snapshot = {
+export type DashboardMetric = {
   id: number,
-  name: string,
+  label: string,
   icon: string,
   value: number,
 }
 
-export const snapshots: snapshot[] = [
+export const dashboardMetrics: DashboardMetric[] = [
   {
     id: 1,
-    name: "Total Products",
+    label: "Total Products",
     icon: "cube-icon",
     value: 4,
   },
   {
     id: 2,
-    name: "Total Revenue",
+    label: "Total Revenue",
     icon: "wallet-icon",
     value: 185000,
   },
   {
     id: 3,
-    name: "Gross Profit",
+    label: "Gross Profit",
     icon: "upwards-trend-icon",
     value: 52000,
   },
   {
     id: 4,
-    name: "Low Stock Products",
+    label: "Low Stock Products",
     icon: "caution-icon",
     value: 2,
   },
@@ -44,7 +44,7 @@ export type InventoryItem = {
     sellingPrice: number,
 }
 
-export const Inventory: InventoryItem[] = [
+export const initialInventoryItems: InventoryItem[] = [
   {
     id: uuidv4(),
     name: "Kunle Adekanmi",

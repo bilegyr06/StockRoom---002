@@ -1,7 +1,7 @@
 
 
 
-export default function InventoryList(){
+export default function InventoryTable(){
     return(
         <table>
             <thead>

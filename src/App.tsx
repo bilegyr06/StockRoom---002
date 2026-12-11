@@ -1,11 +1,12 @@
-import { snapshots, Inventory } from "./data/data"
-import Snapshot from "./components/Snapshot"
-import OverviewControl from "./components/OverviewControl"
+import { dashboardMetrics, initialInventoryItems } from "./data/data"
+import MetricCard from "./components/MetricCard"
+import InventoryToolbar from "./components/InventoryToolbar"
+import InventoryTable from "./components/InventoryTable"
 import { v4 as uuidv4 } from "uuid"
 
 
 export default function App(){
-  const[inventoryList, setInventoryList] = 
+  const [inventoryItems, setInventoryItems] =
 
   return(
     <div>
@@ -21,21 +22,21 @@ export default function App(){
         </div>
 
         <section aria-label="Overview Snapshots">
-          {snapshots.map(
-            item => (
-              <Snapshot 
-                key={item.id} 
-                name = {item.name} 
-                icon = {item.icon} 
-                value = {item.value}
+          {dashboardMetrics.map(
+            metric => (
+              <MetricCard 
+                key={metric.id} 
+                label = {metric.label} 
+                icon = {metric.icon} 
+                value = {metric.value}
               />
             )
           )}
         </section>
 
         <section aria-label="Overview Inventory">
-          <OverviewControl />
-          <InventoryList />
+          <InventoryToolbar />
+          <InventoryTable />
         </section>
     </div>
   )

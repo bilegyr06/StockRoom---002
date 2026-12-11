@@ -1,15 +1,15 @@
 
-type snapshotProps ={
-    name: string,
+type MetricCardProps ={
+    label: string,
     icon: string,
     value: number
 }
 
-export default function Snapshot({name, icon, value}: snapshotProps ){
+export default function MetricCard({label, icon, value}: MetricCardProps ){
     return(
-        <div aria-label={name}>
+        <div aria-label={label}>
             <div>
-                <p>{name}</p>
+                <p>{label}</p>
                 <span>{icon}</span>
             </div>
 
