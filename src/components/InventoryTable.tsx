@@ -1,7 +1,7 @@
+import {type InventoryItem} from "../data/data"
 
-
-
-export default function InventoryTable(){
+export default function InventoryTable({ inventoryItems, searchTerm }: { inventoryItems: InventoryItem[], searchTerm: string }){
+        
     return(
         <table>
             <thead>
@@ -16,7 +16,32 @@ export default function InventoryTable(){
             </thead>
 
             <tbody>
-
+                {searchTerm.trim() === "" ? (inventoryItems.map(item => (
+                    <tr key={item.id}>
+                        <td>{item.name}</td>
+                        <td>{item.category}</td>
+                        <td>{item.manufacturer}</td>
+                        <td>{item.stock}</td>
+                        <td>{item.costPrice}</td>
+                        <td>{item.sellingPrice}</td>
+                    </tr>))) : (inventoryItems.filter(
+                        item => item.category.toLowerCase().includes(searchTerm.toLowerCase())
+                        || item.costPrice.toString().includes(searchTerm.toLowerCase())
+                        || item.manufacturer.toLowerCase().includes(searchTerm.toLowerCase())
+                        || item.name.toLowerCase().includes(searchTerm.toLowerCase())
+                        || item.sellingPrice.toString().includes(searchTerm.toLowerCase())
+                        || item.stock.toString().includes(searchTerm.toLowerCase())
+                    ).map(item =>  (
+                        <tr key={item.id}>
+                            <td>{item.name}</td>
+                            <td>{item.category}</td>
+                            <td>{item.manufacturer}</td>
+                            <td>{item.stock}</td>
+                            <td>{item.costPrice}</td>
+                            <td>{item.sellingPrice}</td>
+                        </tr>
+                        )))
+                }
             </tbody>
         </table>
     )

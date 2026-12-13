@@ -1,12 +1,14 @@
-import { dashboardMetrics, initialInventoryItems } from "./data/data"
+import { useState } from "react"
+import { dashboardMetrics, initialInventoryItems, type InventoryItem } from "./data/data"
 import MetricCard from "./components/MetricCard"
 import InventoryToolbar from "./components/InventoryToolbar"
 import InventoryTable from "./components/InventoryTable"
-import { v4 as uuidv4 } from "uuid"
+
 
 
 export default function App(){
-  const [inventoryItems, setInventoryItems] =
+  const [inventoryItems, setInventoryItems] = useState<InventoryItem[]>(initialInventoryItems)
+  const [searchTerm, setSearchTerm] = useState("")
 
   return(
     <div>
@@ -35,8 +37,8 @@ export default function App(){
         </section>
 
         <section aria-label="Overview Inventory">
-          <InventoryToolbar />
-          <InventoryTable />
+          <InventoryToolbar onSearch={setSearchTerm} />
+          <InventoryTable inventoryItems={inventoryItems} searchTerm={searchTerm} />
         </section>
     </div>
   )
