@@ -16,6 +16,10 @@ export default function ProductInput({ onAddItem, isVisible, onFormVisibility }:
         onAddItem(item)
     }
 
+    function handleEmptyFields() : boolean {
+        return name.trim() === "" || category.trim() === "" || manufacturer.trim() === "" || stock === "" || costPrice === "" || sellingPrice === ""
+    }
+
     return (
         <div>
             <button onClick={() => onFormVisibility(false)}>Cancel</button>
@@ -50,7 +54,7 @@ export default function ProductInput({ onAddItem, isVisible, onFormVisibility }:
                 <label htmlFor="productSellingPrice">Product Selling Price:</label>
                 <input type="number" placeholder="Product Selling Price" value={sellingPrice} onChange={e => setSellingPrice(e.target.value === "" ? "" : Number(e.target.value))} />
 
-                <button type="submit">Add to Inventory</button>
+                <button type="submit" disabled={handleEmptyFields()}>Add to Inventory</button>
             </form>
 
         </div>
