@@ -34,6 +34,7 @@ export const dashboardMetrics: DashboardMetric[] = [
   },
 ]
 
+export type Status = "In Stock" | "Out of Stock" | "Low Stock"
 
 export type InventoryItem = {
     id: string,
@@ -43,16 +44,22 @@ export type InventoryItem = {
     stock: number,
     costPrice: number,
     sellingPrice: number,
+    status: Status
+}
+
+export function determineStatus(stock: number): Status {
+  return stock === 0 ? "Out of Stock" : stock < 5 ? "Low Stock" : "In Stock"
 }
 
 export const initialInventoryItems: InventoryItem[] = [
   {
     id: uuidv4(),
-    name: "Kunle Adekanmi",
+    name: "Electrical Drill",
     category: "Utilities",
     manufacturer: "Coleman",
     stock: 10,
     costPrice: 10000,
     sellingPrice: 12000,
+    status: determineStatus(10)
   }
 ]

@@ -12,6 +12,7 @@ export default function InventoryTable({ inventoryItems, searchTerm }: { invento
                     <th>Stock Quantity</th>
                     <th>Cost Price</th>
                     <th>Selling Price</th>
+                    <th>Status</th>
                 </tr>
             </thead>
 
@@ -24,6 +25,7 @@ export default function InventoryTable({ inventoryItems, searchTerm }: { invento
                         <td>{item.stock}</td>
                         <td>{item.costPrice}</td>
                         <td>{item.sellingPrice}</td>
+                        <td>{item.status}</td>
                     </tr>))) : (inventoryItems.filter(
                         item => item.category.toLowerCase().includes(searchTerm.toLowerCase())
                         || item.costPrice.toString().includes(searchTerm.toLowerCase())
@@ -31,6 +33,7 @@ export default function InventoryTable({ inventoryItems, searchTerm }: { invento
                         || item.name.toLowerCase().includes(searchTerm.toLowerCase())
                         || item.sellingPrice.toString().includes(searchTerm.toLowerCase())
                         || item.stock.toString().includes(searchTerm.toLowerCase())
+                        || item.status.toLowerCase().includes(searchTerm.toLowerCase())
                     ).map(item =>  (
                         <tr key={item.id}>
                             <td>{item.name}</td>
@@ -39,6 +42,7 @@ export default function InventoryTable({ inventoryItems, searchTerm }: { invento
                             <td>{item.stock}</td>
                             <td>{item.costPrice}</td>
                             <td>{item.sellingPrice}</td>
+                            <td>{item.status}</td>
                         </tr>
                         )))
                 }
