@@ -21,7 +21,7 @@ export default function ProductInput({ onAddItem, isVisible, onFormVisibility }:
     }
 
     return (
-        <div>
+        <dialog open={isVisible} aria-label="Add Product Form">
             <button onClick={() => onFormVisibility(false)}>Cancel</button>
 
             <form
@@ -57,6 +57,6 @@ export default function ProductInput({ onAddItem, isVisible, onFormVisibility }:
                 <button type="submit" disabled={handleEmptyFields()}>Add to Inventory</button>
             </form>
 
-        </div>
+        </dialog>
     )
 }

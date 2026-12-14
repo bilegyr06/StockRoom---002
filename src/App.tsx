@@ -57,15 +57,12 @@ export default function App(){
             onFormVisibility={handleFormVisibility}
           />
           
-          {
-            formVisible && 
-            <ProductInput 
-              onAddItem={handleAddItem} 
-              isVisible={formVisible} 
-              onFormVisibility={handleFormVisibility}
-            />
-          }  
-          
+          <ProductInput 
+            onAddItem={handleAddItem} 
+            isVisible={formVisible} 
+            onFormVisibility={handleFormVisibility}
+          /> 
+        
           <InventoryTable 
             inventoryItems={inventoryItems} 
             searchTerm={searchTerm} 
