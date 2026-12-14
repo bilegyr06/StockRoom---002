@@ -14,6 +14,8 @@ export default function ProductInput({ onAddItem, isVisible, onFormVisibility }:
     function handleAddItem(item: InventoryItem, e: React.SubmitEvent<HTMLFormElement>) : void {
         e.preventDefault()
         onAddItem(item)
+
+        alert(`${item.stock} of "${item.name}" from "${item.manufacturer}" has been added to the inventory.`)
     }
 
     function handleEmptyFields() : boolean {
@@ -56,7 +58,7 @@ export default function ProductInput({ onAddItem, isVisible, onFormVisibility }:
 
                 <button type="submit" disabled={handleEmptyFields()}>Add to Inventory</button>
             </form>
-
+            
         </dialog>
     )
 }

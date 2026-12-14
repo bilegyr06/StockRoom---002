@@ -1,10 +1,9 @@
 import { useState } from "react"
-import { dashboardMetrics, initialInventoryItems, type InventoryItem } from "./data/data"
-import MetricCard from "./components/MetricCard"
-import InventoryToolbar from "./components/InventoryToolbar"
-import InventoryTable from "./components/InventoryTable"
-import ProductInput from "./components/ProductInput"
 
+import { initialInventoryItems, type InventoryItem } from "./data/data"
+import OverviewPage from "./pages/OverviewPage"
+import { NavLink, Route, Routes } from "react-router-dom"
+import InventoryPage from "./pages/InventoryPage"
 
 
 export default function App(){
@@ -31,43 +30,27 @@ export default function App(){
           <h1>StockRoom</h1>
         </div>
 
-        <div aria-label="Page-Change Buttons">
-          <button>Overview</button>
-          <button>Inventory</button>
-          <button>Sales</button>
-        </div>
+        <nav aria-label="Page-Change Buttons">
+          <ul>
+            <NavLink to="/">Overview</NavLink>
+            <NavLink to="/inventory">Inventory</NavLink>
+            <NavLink to="/sales">Sales</NavLink>
+          </ul>
+        </nav>
 
-        <section aria-label="Overview Snapshots">
-          {dashboardMetrics.map(
-            metric => (
-              <MetricCard 
-                key={metric.id} 
-                label = {metric.label} 
-                icon = {metric.icon} 
-                value = {metric.value}
-              />
-            )
-          )}
-        </section>
-
-        <section aria-label="Overview Inventory">
-          <InventoryToolbar 
-            onSearch={handleSearch} 
-            isFormVisible={formVisible}  
-            onFormVisibility={handleFormVisibility}
+        <Routes>
+          <Route path="/" element={<OverviewPage />} />
+          <Route path="/inventory" element=
+            {<InventoryPage 
+              inventoryItems={inventoryItems}
+              searchTerm={searchTerm}
+              onSearch={handleSearch}
+              isFormVisible={formVisible}
+              onFormVisibility={handleFormVisibility}
+              onAddItem={handleAddItem}
+            />}
           />
-          
-          <ProductInput 
-            onAddItem={handleAddItem} 
-            isVisible={formVisible} 
-            onFormVisibility={handleFormVisibility}
-          /> 
-        
-          <InventoryTable 
-            inventoryItems={inventoryItems} 
-            searchTerm={searchTerm} 
-          />
-        </section>
+        </Routes>
     </div>
   )
 }
