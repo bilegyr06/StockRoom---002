@@ -7,33 +7,6 @@ export type DashboardMetric = {
   value: number,
 }
 
-export const dashboardMetrics: DashboardMetric[] = [
-  {
-    id: 1,
-    label: "Total Products",
-    icon: "cube-icon",
-    value: 4,
-  },
-  {
-    id: 2,
-    label: "Total Revenue",
-    icon: "wallet-icon",
-    value: 185000,
-  },
-  {
-    id: 3,
-    label: "Gross Profit",
-    icon: "upwards-trend-icon",
-    value: 52000,
-  },
-  {
-    id: 4,
-    label: "Low Stock Products",
-    icon: "caution-icon",
-    value: 2,
-  },
-]
-
 export type Status = "In Stock" | "Out of Stock" | "Low Stock"
 
 export type InventoryItem = {
@@ -46,6 +19,18 @@ export type InventoryItem = {
     sellingPrice: number,
     status: Status
 }
+
+export type SaleItem = {
+    id: string,
+    productId: string,
+    productName: string,
+    quantity: number,
+    date: string,
+    unitPrice: number,
+    revenue: number,
+    grossProfit: number
+}
+
 
 export function determineStatus(stock: number): Status {
   return stock === 0 ? "Out of Stock" : stock < 5 ? "Low Stock" : "In Stock"
