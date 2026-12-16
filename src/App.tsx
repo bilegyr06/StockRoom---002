@@ -55,20 +55,25 @@ export default function App(){
   }
 
   return(
-    <div>
-        <div>
-          {/* SVG here soon */}
-          <h1>StockRoom</h1>
+    <div className="workspace">
+      <header className="workspace-header">
+        <div className="workspace-bar">
+          <div className="wordmark">
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinejoin="round">
+              <path d="m3 7 9-4 9 4v10l-9 4-9-4zM3 7l9 4 9-4M12 11v10M7.5 5l9 4" />
+            </svg>
+            <span>StockRoom</span>
+          </div>
+          <nav className="workspace-nav" aria-label="Main navigation">
+            <ul>
+              <li><NavLink to="/" end>Overview</NavLink></li>
+              <li><NavLink to="/inventory">Inventory</NavLink></li>
+              <li><NavLink to="/sales">Sales</NavLink></li>
+            </ul>
+          </nav>
         </div>
-
-        <nav aria-label="Page-Change Buttons">
-          <ul>
-            <NavLink to="/">Overview</NavLink>
-            <NavLink to="/inventory">Inventory</NavLink>
-            <NavLink to="/sales">Sales</NavLink>
-          </ul>
-        </nav>
-
+      </header>
+      <main className="workspace-main">
         <Routes>
           <Route path="/" element={<OverviewPage inventoryItems={inventoryItems} />} />
           <Route path="/inventory" element=
@@ -89,6 +94,7 @@ export default function App(){
             />}
           />
         </Routes>
+      </main>
     </div>
   )
 }

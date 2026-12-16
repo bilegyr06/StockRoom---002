@@ -42,7 +42,7 @@ export default function SalesPage({ sales, inventoryItems, onAddSale }: { sales:
 
     return(
         <div>
-            <section aria-label="Introduction and sales recording">
+            <section className="page-heading" aria-label="Introduction and sales recording">
                 <div>
                     <h1>Sales</h1>
                     <p>Record a sale and see what you have sold</p>
@@ -51,7 +51,7 @@ export default function SalesPage({ sales, inventoryItems, onAddSale }: { sales:
                 <button onClick={()=> handleSale()}>+ Record Sale</button>
             </section>
 
-            <section aria-label="Sales Metrics">
+            <section className="metric-grid sales-metrics" aria-label="Sales metrics">
                 {salesMetrics.map(
                     metric => (
                         <MetricCard
@@ -71,14 +71,14 @@ export default function SalesPage({ sales, inventoryItems, onAddSale }: { sales:
                 inventoryItems={inventoryItems}
             />
 
-            <section aria-label="Sales table">
-                <div>
+            <section className="table-panel" aria-label="Sales history">
+                <div className="table-heading">
                     <div>
                         <h2>Sales History</h2>
-                        <p>All time, newest first</p>
+                        <p>All recorded sales</p>
                     </div>
 
-                    <input type="text" placeholder="Search Products"/>
+                    <input type="text" aria-label="Search sales" placeholder="Search Sales"/>
                 </div>
 
                 <SalesTable sales={sales}/>

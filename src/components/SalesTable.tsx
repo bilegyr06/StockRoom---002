@@ -2,6 +2,7 @@ import type { SaleItem } from "../data/data";
 
 export default function SalesTable({ sales }: { sales: SaleItem[] }) {
     return (
+        <div className="table-scroll" tabIndex={0} role="region" aria-label="Recorded sales table">
         <table>
             <thead>
                 <tr>
@@ -14,6 +15,7 @@ export default function SalesTable({ sales }: { sales: SaleItem[] }) {
                 </tr>
             </thead>
             <tbody>
+                {!sales.length && <tr className="empty-row"><td colSpan={6}>No sales recorded yet.</td></tr>}
                 {sales.map((sale) => (
                     <tr key={sale.id}>
                         <td>{sale.productName}</td>
@@ -26,5 +28,6 @@ export default function SalesTable({ sales }: { sales: SaleItem[] }) {
                 ))}
             </tbody>
         </table>
+        </div>
     )
 }

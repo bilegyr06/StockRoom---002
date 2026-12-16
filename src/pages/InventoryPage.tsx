@@ -6,7 +6,13 @@ import InventoryTable from "../components/InventoryTable"
 export default function InventoryPage({ inventoryItems, searchTerm, onSearch, isFormVisible, onFormVisibility, onAddItem }: { inventoryItems: InventoryItem[], searchTerm: string, onSearch: (input: string) => void, isFormVisible: boolean, onFormVisibility: (isVisible: boolean) => void, onAddItem: (item: InventoryItem) => void }) {
     return (
         <>
-            <section aria-label=" Inventory">
+            <header className="page-heading">
+                <div>
+                    <h1>Inventory</h1>
+                    <p>Manage products, pricing, and stock on hand.</p>
+                </div>
+            </header>
+            <section className="table-panel" aria-label="Inventory products">
                 <InventoryToolbar 
                 onSearch={onSearch} 
                 isFormVisible={isFormVisible}  

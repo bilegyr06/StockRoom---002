@@ -24,9 +24,12 @@ export default function ProductInput({ onAddItem, isVisible, onFormVisibility }:
 
     return (
         <dialog open={isVisible} aria-label="Add Product Form">
-            <button onClick={() => onFormVisibility(false)}>Cancel</button>
+            <div className="dialog-heading">
+                <h2>Add a product</h2>
+                <button type="button" onClick={() => onFormVisibility(false)}>Cancel</button>
+            </div>
 
-            <form
+            <form className="product-form"
                 onSubmit={(e) => handleAddItem({
                     id: uuidv4(),
                     name,
@@ -38,25 +41,32 @@ export default function ProductInput({ onAddItem, isVisible, onFormVisibility }:
                     status: determineStatus(Number(stock))
                 }, e)}
             >
-                <label htmlFor="productName">Product Name:</label>
-                <input type="text" placeholder="Product Name" value={name} onChange={e => setName(e.target.value)} />
+                <label>Product Name
+                <input id="productName" type="text" placeholder="Product Name" value={name} onChange={e => setName(e.target.value)} /></label>
 
-                <label htmlFor="productCategory">Product Category:</label>
-                <input type="text" placeholder="Product Category" value={category} onChange={e => setCategory(e.target.value)} />
+                <label>Product Category
+                <input id="productCategory" type="text" placeholder="Product Category" value={category} onChange={e => setCategory(e.target.value)} /></label>
 
-                <label htmlFor="productManufacturer">Product Manufacturer:</label>
-                <input type="text" placeholder="Product Manufacturer" value={manufacturer} onChange={e => setManufacturer(e.target.value)} />
+                <label>Product Manufacturer
+                <input id="productManufacturer" type="text" placeholder="Product Manufacturer" value={manufacturer} onChange={e => setManufacturer(e.target.value)} /></label>
 
-                <label htmlFor="productStock">Product Stock:</label>
-                <input type="number" placeholder="Product Stock" value={stock} onChange={e => setStock(e.target.value === "" ? "" : Number(e.target.value))} />
+                <label>Product Stock
+                <input id="productStock" type="number" placeholder="Product Stock" value={stock} onChange={e => setStock(e.target.value === "" ? "" : Number(e.target.value))} /></label>
 
-                <label htmlFor="productCostPrice">Product Cost Price:</label>
-                <input type="number" placeholder="Product Cost Price" value={costPrice} onChange={e => setCostPrice(e.target.value === "" ? "" : Number(e.target.value))} />
+                <label>Product Cost Price
+                <input id="productCostPrice" type="number" placeholder="Product Cost Price" value={costPrice} onChange={e => setCostPrice(e.target.value === "" ? "" : Number(e.target.value))} /></label>
 
-                <label htmlFor="productSellingPrice">Product Selling Price:</label>
-                <input type="number" placeholder="Product Selling Price" value={sellingPrice} onChange={e => setSellingPrice(e.target.value === "" ? "" : Number(e.target.value))} />
+                <label>Product Selling Price
+                <input id="productSellingPrice" type="number" placeholder="Product Selling Price" value={sellingPrice} onChange={e => setSellingPrice(e.target.value === "" ? "" : Number(e.target.value))} /></label>
 
-                <button type="submit" disabled={handleEmptyFields()}>Add to Inventory</button>
+                <div className="form-actions">
+                    <button 
+                        type="submit" 
+                        disabled={handleEmptyFields()}
+                    >
+                        Add to Inventory
+                    </button>
+                </div>
             </form>
             
         </dialog>

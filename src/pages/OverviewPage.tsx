@@ -33,7 +33,13 @@ export default function OverviewPage({inventoryItems}: {inventoryItems: Inventor
 
     return (
         <>
-            <section aria-label="Overview Snapshots">
+            <header className="page-heading overview-heading">
+                <div>
+                    <span className="eyebrow">StockRoom / 002</span>
+                    <h1>Overview</h1>
+                <p>A snapshot of inventory and sales.</p></div>
+            </header>
+            <section className="metric-grid" aria-label="Overview snapshots">
                 {dashboardMetrics.map(
                 metric => (
                     <MetricCard 

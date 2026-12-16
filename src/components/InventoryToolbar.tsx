@@ -7,8 +7,8 @@ export default function InventoryToolbar(
     }
     
     return(
-        <div>
-            <input type="text" placeholder="Search Products" onChange={e => handleInputChange(e.target.value)}/>      
+        <div className="inventory-toolbar">
+            <input type="text" aria-label="Search inventory" placeholder="Search products" onChange={e => handleInputChange(e.target.value)}/>
             <button onClick={() => onFormVisibility(!isFormVisible)}>Add Product</button>      
         </div>
     )

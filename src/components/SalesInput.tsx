@@ -51,7 +51,7 @@ export default function SalesInput({
     return (
         <dialog open={isVisible} aria-label="Record a Sale Form">
             <h2>Record a sale</h2>
-            <p>Pick a product and enter what the customer paid.</p>
+            <p>Pick a product and quantity. Unit price comes from inventory.</p>
 
             <form
                 onSubmit={(event) => {
@@ -97,18 +97,21 @@ export default function SalesInput({
                     type="number"
                     min="0"
                     value={unitPrice}
+                    readOnly
                     required
                 />
 
                 <p>Sale total</p>
                 <output>₦{(quantity * unitPrice).toLocaleString()}</output>
 
-                <button type="button" onClick={() => onFormVisibility(false)}>
-                    Cancel
-                </button>
-                <button type="submit" disabled={!selectedProduct || quantity > selectedProduct.stock}>
-                    Save sale
-                </button>
+                <div className="form-actions">
+                    <button type="button" onClick={() => onFormVisibility(false)}>
+                        Cancel
+                    </button>
+                    <button type="submit" disabled={!selectedProduct || quantity > selectedProduct.stock}>
+                        Save sale
+                    </button>
+                </div>
             </form>
         </dialog>
     )
