@@ -13,10 +13,27 @@ type SalesMetric = {
 
 export default function SalesPage({ sales, inventoryItems, onAddSale }: { sales: SaleItem[], inventoryItems: InventoryItem[], onAddSale: (inventoryItem: InventoryItem, quantity: number, unitPrice: number) => void }){
     const [formVisible, setFormVisible] = useState(false);
+    const [salesSearchTerm, setSalesSearchTerm] = useState("");
 
     function handleSale() : void {
         setFormVisible(true);
     }
+
+    function handleSalesSearch(event: React.ChangeEvent<HTMLInputElement>) : void {
+        setSalesSearchTerm(event.target.value.toLowerCase());
+    }
+
+    const filteredSales = sales.filter(
+        sale => 
+            [
+                sale.date,
+                sale.grossProfit.toString(),
+                sale.productName,
+                sale.revenue.toString(),
+                sale.quantity.toString(),
+                sale.unitPrice.toString(),
+            ].some(property => property.includes(salesSearchTerm))
+    );
 
     const salesMetrics: SalesMetric[] = [
         {
@@ -78,10 +95,15 @@ export default function SalesPage({ sales, inventoryItems, onAddSale }: { sales:
                         <p>All recorded sales</p>
                     </div>
 
-                    <input type="text" aria-label="Search sales" placeholder="Search Sales"/>
+                    <input 
+                        type="text" 
+                        aria-label="Search sales" 
+                        placeholder="Search Sales"
+                        onChange={handleSalesSearch}
+                    />
                 </div>
 
-                <SalesTable sales={sales}/>
+                <SalesTable sales={filteredSales}/>
             </section>
 
 

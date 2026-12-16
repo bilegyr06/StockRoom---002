@@ -16,7 +16,7 @@ export default function App(){
 
   const [sales, setSales] = useState<SaleItem[]>([]);
 
-  function handleSearch(input: string) : void {
+  function handleInventorySearch(input: string) : void {
     setSearchTerm(input)
   }
 
@@ -80,7 +80,7 @@ export default function App(){
             {<InventoryPage
               inventoryItems={inventoryItems}
               searchTerm={searchTerm}
-              onSearch={handleSearch}
+              onSearch={handleInventorySearch}
               isFormVisible={formVisible}
               onFormVisibility={handleFormVisibility}
               onAddItem={handleAddItem}
