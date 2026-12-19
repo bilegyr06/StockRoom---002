@@ -1,4 +1,4 @@
-import { useState } from "react"
+import { useReducer, useState } from "react"
 
 import { v4 as uuidv4 } from "uuid"
 import { initialInventoryItems, determineStatus, type InventoryItem, type SaleItem } from "./data/data"
@@ -7,21 +7,66 @@ import OverviewPage from "./pages/OverviewPage"
 import InventoryPage from "./pages/InventoryPage"
 import SalesPage from "./pages/SalesPage"
 
+type StoreState = {
+    inventoryItems: InventoryItem[]
+    sales: SaleItem[]
+}
 
+type StoreAction =
+    | { type: "inventory/addItem"; item: InventoryItem }
+    | { type: "sales/recordSale"; sale: SaleItem }
+
+
+function storeReducer( state: StoreState, action: StoreAction) : StoreState {
+  switch (action.type) {
+    case "inventory/addItem":
+      return {
+        ...state,
+        inventoryItems: [
+          ...state.inventoryItems,
+          {
+            ...action.item,
+            status: determineStatus(action.item.stock)
+          }
+        ],
+      }
+
+    case "sales/recordSale":
+      return {
+        ...state,
+        sales: [
+          ...state.sales,
+          action.sale,
+        ],
+        inventoryItems: state.inventoryItems.map(
+          item => {
+            if (action.sale.productId !== item.id) return item
+              
+            const updatedStock = item.stock - action.sale.quantity;
+            return {...item, stock:updatedStock, status: determineStatus(updatedStock)}
+          }
+        )
+      }
+  }
+}
 
 export default function App(){
-  const [inventoryItems, setInventoryItems] = useState<InventoryItem[]>(initialInventoryItems)
+  const [store, dispatch] = useReducer(storeReducer, {
+    inventoryItems: initialInventoryItems,
+    sales: []
+  } )
   const [searchTerm, setSearchTerm] = useState("")
   const [formVisible, setFormVisible] = useState<boolean>(false)
-
-  const [sales, setSales] = useState<SaleItem[]>([]);
 
   function handleInventorySearch(input: string) : void {
     setSearchTerm(input)
   }
 
   function handleAddItem(item: InventoryItem) : void {
-    setInventoryItems(prevItems => [...prevItems, {...item, status: determineStatus(item.stock)}])
+    dispatch({
+      type: "inventory/addItem",
+      item: item
+    })
   }
 
   function handleAddSale( inventoryItem: InventoryItem, quantity: number, unitPrice: number): void {
@@ -36,18 +81,10 @@ export default function App(){
       id: uuidv4(),
     };
 
-    setSales(prevSales => [...prevSales, saleItem]);
-
-    const updatedInventoryItems = inventoryItems.map(
-      item => {
-        if (saleItem.productId === item.id && item.stock >= saleItem.quantity){
-          const updatedStock = item.stock - saleItem.quantity;
-          return {...item, stock:updatedStock, status: determineStatus(updatedStock)}
-        }
-      }
-    )
-
-    setInventoryItems(updatedInventoryItems as InventoryItem[])
+    dispatch({
+      type: "sales/recordSale",
+      sale: saleItem
+    })
   }
 
   function handleFormVisibility(isVisible: boolean): void{
@@ -75,10 +112,10 @@ export default function App(){
       </header>
       <main className="workspace-main">
         <Routes>
-          <Route path="/" element={<OverviewPage inventoryItems={inventoryItems} />} />
+          <Route path="/" element={<OverviewPage inventoryItems={store.inventoryItems} />} />
           <Route path="/inventory" element=
             {<InventoryPage
-              inventoryItems={inventoryItems}
+              inventoryItems={store.inventoryItems}
               searchTerm={searchTerm}
               onSearch={handleInventorySearch}
               isFormVisible={formVisible}
@@ -88,8 +125,8 @@ export default function App(){
           />
           <Route path="/sales" element=
             {<SalesPage
-              sales={sales}
-              inventoryItems={inventoryItems}
+              sales={store.sales}
+              inventoryItems={store.inventoryItems}
               onAddSale={handleAddSale}
             />}
           />
