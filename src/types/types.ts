@@ -52,6 +52,7 @@ export type InventoryTableProps = {
   inventoryItems: InventoryItem[]
   searchTerm: string
   onRestock: (item: InventoryItem) => void
+  onViewRestockHistory: (item: InventoryItem) => void
 }
 
 export type MetricCardProps = {
@@ -84,6 +85,7 @@ export type OverviewPageProps = {
 
 export type InventoryPageProps = {
   inventoryItems: InventoryItem[]
+  stockReceipts: StockReceipt[]
   searchTerm: string
   onSearch: (input: string) => void
   isFormVisible: boolean
@@ -95,6 +97,12 @@ export type InventoryPageProps = {
 export type RestockInputProps = {
   product: InventoryItem
   onRestock: (item: InventoryItem, quantity: number, unitCost: number) => void
+  onClose: () => void
+}
+
+export type RestockHistoryProps = {
+  product: InventoryItem
+  receipts: StockReceipt[]
   onClose: () => void
 }
 

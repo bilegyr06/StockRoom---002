@@ -192,6 +192,7 @@ export default function App(){
           <Route path="/inventory" element=
             {<InventoryPage
               inventoryItems={store.inventoryItems}
+              stockReceipts={store.stockReceipts}
               searchTerm={searchTerm}
               onSearch={handleInventorySearch}
               isFormVisible={formVisible}

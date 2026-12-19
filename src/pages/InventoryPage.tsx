@@ -4,10 +4,13 @@ import ProductInput from "../components/ProductInput"
 import type { InventoryPageProps } from "../types/types"
 import InventoryTable from "../components/InventoryTable"
 import RestockInput from "../components/RestockInput"
+import RestockHistory from "../components/RestockHistory"
 
-export default function InventoryPage({ inventoryItems, searchTerm, onSearch, isFormVisible, onFormVisibility, onAddItem, onRestock }: InventoryPageProps) {
+export default function InventoryPage({ inventoryItems, stockReceipts, searchTerm, onSearch, isFormVisible, onFormVisibility, onAddItem, onRestock }: InventoryPageProps) {
     const [restockProductId, setRestockProductId] = useState<string | null>(null)
     const restockProduct = inventoryItems.find((item) => item.id === restockProductId)
+    const [historyProductId, setHistoryProductId] = useState<string | null>(null)
+    const historyProduct = inventoryItems.find((item) => item.id === historyProductId)
 
     return (
         <>
@@ -33,7 +36,14 @@ export default function InventoryPage({ inventoryItems, searchTerm, onSearch, is
                 <InventoryTable 
                 inventoryItems={inventoryItems} 
                 searchTerm={searchTerm} 
-                onRestock={(item) => setRestockProductId(item.id)}
+                onRestock={(item) => {
+                    setHistoryProductId(null)
+                    setRestockProductId(item.id)
+                }}
+                onViewRestockHistory={(item) => {
+                    setRestockProductId(null)
+                    setHistoryProductId(item.id)
+                }}
                 />
 
                 {restockProduct && (
@@ -42,6 +52,15 @@ export default function InventoryPage({ inventoryItems, searchTerm, onSearch, is
                         product={restockProduct}
                         onRestock={onRestock}
                         onClose={() => setRestockProductId(null)}
+                    />
+                )}
+
+                {historyProduct && (
+                    <RestockHistory
+                        key={historyProduct.id}
+                        product={historyProduct}
+                        receipts={stockReceipts}
+                        onClose={() => setHistoryProductId(null)}
                     />
                 )}
             </section> 
