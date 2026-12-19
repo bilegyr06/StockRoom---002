@@ -1,17 +1,11 @@
 import { useState } from "react";
 import MetricCard from "../components/MetricCard"
 import SalesTable from "../components/SalesTable";
-import type { InventoryItem, SaleItem } from "../data/data";
 import SalesInput from "../components/SalesInput";
+import { salesMetrics } from "../data/data"
+import type { SalesPageProps } from "../types/types"
 
-type SalesMetric = {
-    id: number,
-    label: string,
-    icon: string,
-    value: number,
-}
-
-export default function SalesPage({ sales, inventoryItems, onAddSale }: { sales: SaleItem[], inventoryItems: InventoryItem[], onAddSale: (inventoryItem: InventoryItem, quantity: number, unitPrice: number) => void }){
+export default function SalesPage({ sales, inventoryItems, onAddSale }: SalesPageProps){
     const [formVisible, setFormVisible] = useState(false);
     const [salesSearchTerm, setSalesSearchTerm] = useState("");
 
@@ -36,28 +30,6 @@ export default function SalesPage({ sales, inventoryItems, onAddSale }: { sales:
             ].some(property => property.includes(salesSearchTerm))
         }
 );
-
-    const salesMetrics: SalesMetric[] = [
-        {
-            id: 1,
-            label: "Total Revenue",
-            icon: "wallet-icon",
-            value: 185000,
-        },
-        {
-            id: 2,
-            label: "Gross Profit",
-            icon: "upwards-trend-icon",
-            value: 10000000,
-        },
-        {
-            id: 3,
-            label: "Units Sold",
-            icon: "caution-icon",
-            value: 2
-        },
-
-    ]
 
     return(
         <div>

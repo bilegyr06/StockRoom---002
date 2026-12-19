@@ -1,18 +1,12 @@
 import { useState } from "react"
-import type { InventoryItem } from "../data/data"
+import type { SalesInputProps } from "../types/types"
 
 export default function SalesInput({
     inventoryItems,
     onAddSale,
     isVisible,
     onFormVisibility,
-}: {
-    inventoryItems: InventoryItem[]
-    onAddSale: (product: InventoryItem, quantity: number, unitPrice: number) => void
-    isVisible: boolean
-    onFormVisibility: (isVisible: boolean) => void
-})
-{
+}: SalesInputProps) {
     const [productId, setProductId] = useState(inventoryItems[0]?.id ?? "")
     const [quantity, setQuantity] = useState(1)
     const [unitPrice, setUnitPrice] = useState(inventoryItems[0]?.sellingPrice ?? "")

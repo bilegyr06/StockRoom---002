@@ -1,35 +1,16 @@
 import MetricCard from "../components/MetricCard"
-import {type InventoryItem } from "../data/data"
+import { overviewMetrics } from "../data/data"
+import type { OverviewPageProps } from "../types/types"
 
 
-export default function OverviewPage({inventoryItems}: {inventoryItems: InventoryItem[]}){
-    const dashboardMetrics = [
-        {
-            id: 1,
-            label: "Total Products",
-            icon: "cube-icon",
-            value: inventoryItems.length,
-        },
-        {
-            id: 2,
-            label: "Total Revenue",
-            icon: "wallet-icon",
-            value: 185000,
-        },
-        {
-            id: 3,
-            label: "Gross Profit",
-            icon: "upwards-trend-icon",
-            value: 10000000,
-        },
-        {
-            id: 4,
-            label: "Low Stock Products",
-            icon: "caution-icon",
-            value: inventoryItems.filter(item => item.status === "Low Stock").length,
-        },
-    ]
-
+export default function OverviewPage({inventoryItems}: OverviewPageProps){
+    const dashboardMetrics = overviewMetrics.map((metric) => {
+        if (metric.id === 1) return { ...metric, value: inventoryItems.length }
+        if (metric.id === 4) {
+            return { ...metric, value: inventoryItems.filter(item => item.status === "Low Stock").length }
+        }
+        return metric
+    })
 
     return (
         <>

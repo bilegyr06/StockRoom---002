@@ -1,9 +1,9 @@
 import InventoryToolbar from "../components/InventoryToolbar"
 import ProductInput from "../components/ProductInput"
-import type { InventoryItem } from "../data/data"
+import type { InventoryPageProps } from "../types/types"
 import InventoryTable from "../components/InventoryTable"
 
-export default function InventoryPage({ inventoryItems, searchTerm, onSearch, isFormVisible, onFormVisibility, onAddItem }: { inventoryItems: InventoryItem[], searchTerm: string, onSearch: (input: string) => void, isFormVisible: boolean, onFormVisibility: (isVisible: boolean) => void, onAddItem: (item: InventoryItem) => void }) {
+export default function InventoryPage({ inventoryItems, searchTerm, onSearch, isFormVisible, onFormVisibility, onAddItem }: InventoryPageProps) {
     return (
         <>
             <header className="page-heading">

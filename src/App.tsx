@@ -1,21 +1,12 @@
 import { useEffect, useReducer, useState } from "react"
 
 import { v4 as uuidv4 } from "uuid"
-import { initialInventoryItems, determineStatus, type InventoryItem, type SaleItem } from "./data/data"
+import { initialInventoryItems, determineStatus } from "./data/data"
+import type { InventoryItem, SaleItem, StoreAction, StoreState } from "./types/types"
 import { NavLink, Route, Routes } from "react-router-dom"
 import OverviewPage from "./pages/OverviewPage"
 import InventoryPage from "./pages/InventoryPage"
 import SalesPage from "./pages/SalesPage"
-
-type StoreState = {
-    inventoryItems: InventoryItem[]
-    sales: SaleItem[]
-}
-
-type StoreAction =
-    | { type: "inventory/addItem"; item: InventoryItem }
-    | { type: "sales/recordSale"; sale: SaleItem }
-
 
 function storeReducer( state: StoreState, action: StoreAction) : StoreState {
   switch (action.type) {

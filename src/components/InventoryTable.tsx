@@ -1,6 +1,6 @@
-import {type InventoryItem} from "../data/data"
+import type { InventoryTableProps } from "../types/types"
 
-export default function InventoryTable({ inventoryItems, searchTerm }: { inventoryItems: InventoryItem[], searchTerm: string }){
+export default function InventoryTable({ inventoryItems, searchTerm }: InventoryTableProps){
     const filteredInventory = inventoryItems.filter(
         item => {
         if (searchTerm.trim() === "") return true;

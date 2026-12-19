@@ -1,6 +1,6 @@
-import type { SaleItem } from "../data/data";
+import type { SalesTableProps } from "../types/types"
 
-export default function SalesTable({ sales }: { sales: SaleItem[] }) {
+export default function SalesTable({ sales }: SalesTableProps) {
     return (
         <div className="table-scroll" tabIndex={0} role="region" aria-label="Recorded sales table">
         <table>

@@ -1,9 +1,9 @@
 import { useState } from "react"
-import type { InventoryItem } from "../data/data"
 import { v4 as uuidv4 } from "uuid"
 import { determineStatus } from "../data/data"
+import type { InventoryItem, ProductInputProps } from "../types/types"
 
-export default function ProductInput({ onAddItem, isVisible, onFormVisibility }: { onAddItem: (item: InventoryItem) => void, isVisible: boolean, onFormVisibility: (isVisible: boolean) => void }) {
+export default function ProductInput({ onAddItem, isVisible, onFormVisibility }: ProductInputProps) {
     const [name, setName] = useState("")
     const [category, setCategory] = useState("")
     const [manufacturer, setManufacturer] = useState("")
