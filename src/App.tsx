@@ -1,4 +1,4 @@
-import { useReducer, useState } from "react"
+import { useEffect, useReducer, useState } from "react"
 
 import { v4 as uuidv4 } from "uuid"
 import { initialInventoryItems, determineStatus, type InventoryItem, type SaleItem } from "./data/data"
@@ -50,11 +50,35 @@ function storeReducer( state: StoreState, action: StoreAction) : StoreState {
   }
 }
 
+function readAndValidate(storageKey: string, fallbackState: StoreState): StoreState {
+  const savedStore = localStorage.getItem(storageKey)
+  return savedStore === null ? fallbackState : JSON.parse(savedStore)
+}
+
+function usePersistentReducer(    
+  reducer: React.Reducer<StoreState, StoreAction>,
+  initialState: StoreState,
+  storageKey: string
+){
+  const [store, dispatch] = useReducer(
+    reducer, 
+    initialState,
+    (fallbackState) => readAndValidate(storageKey, fallbackState)
+  )
+
+  useEffect(()=> {
+    localStorage.setItem(storageKey, JSON.stringify(store))
+  }, [store, storageKey])
+
+  return [store, dispatch] as const
+}
+
 export default function App(){
-  const [store, dispatch] = useReducer(storeReducer, {
+  const initialState = {
     inventoryItems: initialInventoryItems,
     sales: []
-  } )
+  }
+  const [store, dispatch] = usePersistentReducer(storeReducer, initialState, "store")
   const [searchTerm, setSearchTerm] = useState("")
   const [formVisible, setFormVisible] = useState<boolean>(false)
 
