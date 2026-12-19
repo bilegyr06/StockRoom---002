@@ -1,5 +1,4 @@
 import type { SalesTableProps } from "../types/types"
-import { calculateSaleFinancials } from "../utils/sales"
 
 export default function SalesTable({ sales }: SalesTableProps) {
     return (
@@ -10,23 +9,26 @@ export default function SalesTable({ sales }: SalesTableProps) {
                     <th>Product Name</th>
                     <th>Quantity</th>
                     <th>Date</th>
+                    <th>Cost Price</th>
                     <th>Unit Price</th>
-                    <th>Revenue</th>
-                    <th>Gross Profit</th>
                 </tr>
             </thead>
             <tbody>
                 {!sales.length && <tr className="empty-row"><td colSpan={6}>No sales recorded yet.</td></tr>}
                 {sales.map((sale) => {
-                    const { revenue, grossProfit } = calculateSaleFinancials(sale)
                     return (
                         <tr key={sale.id}>
                             <td>{sale.productName}</td>
                             <td>{sale.quantity}</td>
-                            <td>{sale.date}</td>
+                            <td>
+                                {new Date(sale.date).toLocaleDateString("en-US", {
+                                    day: "2-digit",
+                                    month: "2-digit",
+                                    year: "numeric",
+                                })}
+                            </td>
+                            <td>{sale.unitCostAtSale}</td>
                             <td>{sale.unitPrice}</td>
-                            <td>{revenue}</td>
-                            <td>{grossProfit}</td>
                         </tr>
                     )
                 })}

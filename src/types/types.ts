@@ -67,6 +67,7 @@ export type SalesTableProps = {
 
 export type OverviewPageProps = {
   inventoryItems: InventoryItem[]
+  sales: SaleItem[]
 }
 
 export type InventoryPageProps = {

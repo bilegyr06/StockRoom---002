@@ -95,7 +95,7 @@ export default function App(){
       productId: inventoryItem.id,
       productName: inventoryItem.name,
       quantity: quantity,
-      date: new Date().getDate().toString(),
+      date: new Date().toISOString(),
       unitPrice: unitPrice,
       unitCostAtSale: inventoryItem.costPrice,
       id: uuidv4(),
@@ -132,7 +132,7 @@ export default function App(){
       </header>
       <main className="workspace-main">
         <Routes>
-          <Route path="/" element={<OverviewPage inventoryItems={store.inventoryItems} />} />
+          <Route path="/" element={<OverviewPage inventoryItems={store.inventoryItems} sales={store.sales} />} />
           <Route path="/inventory" element=
             {<InventoryPage
               inventoryItems={store.inventoryItems}

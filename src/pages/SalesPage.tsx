@@ -18,17 +18,35 @@ export default function SalesPage({ sales, inventoryItems, onAddSale }: SalesPag
         setSalesSearchTerm(event.target.value.toLowerCase());
     }
 
+    const salesTotals = sales.reduce(
+        (totals, sale) => {
+            const { revenue, grossProfit } = calculateSaleFinancials(sale)
+
+            return {
+                revenue: totals.revenue + revenue,
+                grossProfit: totals.grossProfit + grossProfit,
+                unitsSold: totals.unitsSold + sale.quantity,
+            }
+        },
+        { revenue: 0, grossProfit: 0, unitsSold: 0 }
+    )
+
+    const calculatedSalesMetrics = salesMetrics.map((metric) => {
+        if (metric.id === 1) return { ...metric, value: salesTotals.revenue }
+        if (metric.id === 2) return { ...metric, value: salesTotals.grossProfit }
+        if (metric.id === 3) return { ...metric, value: salesTotals.unitsSold }
+        return metric
+    })
+
     const filteredSales = sales.filter(
         sale => {
         if (salesSearchTerm.trim() === "") return true; 
-            const { revenue, grossProfit } = calculateSaleFinancials(sale)
             return [
                 sale.date,
-                grossProfit.toString(),
                 sale.productName,
-                revenue.toString(),
                 sale.quantity.toString(),
                 sale.unitPrice.toString(),
+                sale.unitCostAtSale.toString(),
             ].some(property => property.includes(salesSearchTerm))
         }
 );
@@ -45,7 +63,7 @@ export default function SalesPage({ sales, inventoryItems, onAddSale }: SalesPag
             </section>
 
             <section className="metric-grid sales-metrics" aria-label="Sales metrics">
-                {salesMetrics.map(
+                {calculatedSalesMetrics.map(
                     metric => (
                         <MetricCard
                             key={metric.id}
