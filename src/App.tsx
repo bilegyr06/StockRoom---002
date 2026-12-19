@@ -2,7 +2,7 @@ import { useEffect, useReducer, useState } from "react"
 
 import { v4 as uuidv4 } from "uuid"
 import { initialInventoryItems, determineStatus } from "./data/data"
-import type { InventoryItem, SaleItem, StockReceipt, StoreAction, StoreState } from "./types/types"
+import type { InventoryItem, InventoryItemUpdate, SaleItem, StockReceipt, StoreAction, StoreState } from "./types/types"
 import { NavLink, Route, Routes } from "react-router-dom"
 import OverviewPage from "./pages/OverviewPage"
 import InventoryPage from "./pages/InventoryPage"
@@ -23,6 +23,37 @@ function storeReducer( state: StoreState, action: StoreAction) : StoreState {
           }
         ],
       }
+
+    case "inventory/updateItem": {
+      const { productId, updates } = action
+      if (!state.inventoryItems.some((item) => item.id === productId)) {
+        throw new Error(`Cannot update unknown inventory item: ${productId}`)
+      }
+      if (
+        updates.name.trim() === "" ||
+        updates.category.trim() === "" ||
+        updates.manufacturer.trim() === "" ||
+        !Number.isFinite(updates.sellingPrice) ||
+        updates.sellingPrice < 0
+      ) {
+        throw new Error("Inventory item details and selling price are invalid")
+      }
+
+      return {
+        ...state,
+        inventoryItems: state.inventoryItems.map((item) =>
+          item.id === productId
+            ? {
+                ...item,
+                ...updates,
+                name: updates.name.trim(),
+                category: updates.category.trim(),
+                manufacturer: updates.manufacturer.trim(),
+              }
+            : item
+        ),
+      }
+    }
 
     case "inventory/receiveStock": {
       const { receipt } = action
@@ -130,6 +161,14 @@ export default function App(){
     })
   }
 
+  function handleUpdateItem(productId: string, updates: InventoryItemUpdate): void {
+    dispatch({
+      type: "inventory/updateItem",
+      productId,
+      updates,
+    })
+  }
+
   function handleRestock(item: InventoryItem, quantity: number, unitCost: number): void {
     const receipt: StockReceipt = {
       id: uuidv4(),
@@ -198,6 +237,7 @@ export default function App(){
               isFormVisible={formVisible}
               onFormVisibility={handleFormVisibility}
               onAddItem={handleAddItem}
+              onUpdateItem={handleUpdateItem}
               onRestock={handleRestock}
             />}
           />

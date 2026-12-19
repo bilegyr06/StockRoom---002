@@ -18,6 +18,8 @@ export type InventoryItem = {
   status: Status
 }
 
+export type InventoryItemUpdate = Pick<InventoryItem, "name" | "category" | "manufacturer" | "sellingPrice">
+
 export type SaleItem = {
   id: string
   productId: string
@@ -45,12 +47,14 @@ export type StoreState = {
 
 export type StoreAction =
   | { type: "inventory/addItem"; item: InventoryItem }
+  | { type: "inventory/updateItem"; productId: string; updates: InventoryItemUpdate }
   | { type: "inventory/receiveStock"; receipt: StockReceipt }
   | { type: "sales/recordSale"; sale: SaleItem }
 
 export type InventoryTableProps = {
   inventoryItems: InventoryItem[]
   searchTerm: string
+  onEditItem: (item: InventoryItem) => void
   onRestock: (item: InventoryItem) => void
   onViewRestockHistory: (item: InventoryItem) => void
 }
@@ -91,6 +95,7 @@ export type InventoryPageProps = {
   isFormVisible: boolean
   onFormVisibility: (isVisible: boolean) => void
   onAddItem: (item: InventoryItem) => void
+  onUpdateItem: (productId: string, updates: InventoryItemUpdate) => void
   onRestock: (item: InventoryItem, quantity: number, unitCost: number) => void
 }
 
