@@ -24,7 +24,8 @@ export default function SalesPage({ sales, inventoryItems, onAddSale }: { sales:
     }
 
     const filteredSales = sales.filter(
-        sale => 
+        sale => {
+        if (salesSearchTerm.trim() === "") return true; 
             [
                 sale.date,
                 sale.grossProfit.toString(),
@@ -33,7 +34,8 @@ export default function SalesPage({ sales, inventoryItems, onAddSale }: { sales:
                 sale.quantity.toString(),
                 sale.unitPrice.toString(),
             ].some(property => property.includes(salesSearchTerm))
-    );
+        }
+);
 
     const salesMetrics: SalesMetric[] = [
         {

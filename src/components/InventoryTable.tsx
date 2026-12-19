@@ -1,7 +1,22 @@
 import {type InventoryItem} from "../data/data"
 
 export default function InventoryTable({ inventoryItems, searchTerm }: { inventoryItems: InventoryItem[], searchTerm: string }){
-        
+    const filteredInventory = inventoryItems.filter(
+        item => {
+        if (searchTerm.trim() === "") return true;
+
+        [
+            item.category,
+            item.costPrice.toString(),
+            item.manufacturer,
+            item.name,
+            item.sellingPrice.toString(),
+            item.status,
+            item.stock.toString(),
+        ].some(property => property.includes(searchTerm))
+        }
+)
+
     return(
         <div className="table-scroll" tabIndex={0} role="region" aria-label="Inventory table">
             <table>
@@ -18,7 +33,7 @@ export default function InventoryTable({ inventoryItems, searchTerm }: { invento
                 </thead>
 
                 <tbody>
-                    {searchTerm.trim() === "" ? (inventoryItems.map(item => (
+                    {(filteredInventory.map(item => (
                         <tr key={item.id}>
                             <td>{item.name}</td>
                             <td>{item.category}</td>
@@ -27,25 +42,7 @@ export default function InventoryTable({ inventoryItems, searchTerm }: { invento
                             <td>{item.costPrice}</td>
                             <td>{item.sellingPrice}</td>
                             <td><span className="stock-badge" data-status={item.status}>{item.status}</span></td>
-                        </tr>))) : (inventoryItems.filter(
-                            item => item.category.toLowerCase().includes(searchTerm.toLowerCase())
-                            || item.costPrice.toString().includes(searchTerm.toLowerCase())
-                            || item.manufacturer.toLowerCase().includes(searchTerm.toLowerCase())
-                            || item.name.toLowerCase().includes(searchTerm.toLowerCase())
-                            || item.sellingPrice.toString().includes(searchTerm.toLowerCase())
-                            || item.stock.toString().includes(searchTerm.toLowerCase())
-                            || item.status.toLowerCase().includes(searchTerm.toLowerCase())
-                        ).map(item =>  (
-                            <tr key={item.id}>
-                                <td>{item.name}</td>
-                                <td>{item.category}</td>
-                                <td>{item.manufacturer}</td>
-                                <td>{item.stock}</td>
-                                <td>{item.costPrice}</td>
-                                <td>{item.sellingPrice}</td>
-                                <td><span className="stock-badge" data-status={item.status}>{item.status}</span></td>
-                            </tr>
-                            )))
+                        </tr>)))
                     }
                 </tbody>
             </table>
