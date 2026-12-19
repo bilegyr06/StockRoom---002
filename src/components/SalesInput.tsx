@@ -8,17 +8,18 @@ export default function SalesInput({
     onFormVisibility,
 }: SalesInputProps) {
     const [productId, setProductId] = useState(inventoryItems[0]?.id ?? "")
-    const [quantity, setQuantity] = useState(1)
+    const [quantity, setQuantity] = useState<number | "">(1)
     const [unitPrice, setUnitPrice] = useState(inventoryItems[0]?.sellingPrice ?? "")
     const selectedProduct = inventoryItems.find((item) => item.id === productId)
 
     function handleFormSubmit(e: React.FormEvent<HTMLFormElement>) {
         e.preventDefault()
-        if (!selectedProduct) return
+        if (!selectedProduct || quantity === "" || quantity > selectedProduct.stock) return
 
         onAddSale(selectedProduct, quantity, unitPrice)
-        alert(`Sale recorded: ${quantity} of "${selectedProduct?.name}" sold at ₦${unitPrice.toLocaleString()} each.`)
-        onFormVisibility(false)
+        setProductId(inventoryItems[0]?.id ?? "")
+        setQuantity(1)
+        setUnitPrice(inventoryItems[0]?.sellingPrice ?? "")
     }
 
     function handleProductChange(event: React.ChangeEvent<HTMLSelectElement>) {
@@ -28,19 +29,17 @@ export default function SalesInput({
     }
 
     function handleQuantityChange(event: React.ChangeEvent<HTMLInputElement>) {
-        const value = Number(event.target.value)
+        const inputValue = event.target.value
+        if (inputValue === "") {
+            setQuantity("")
+            return
+        }
+
+        const value = Number(inputValue)
         if (!isNaN(value) && value >= 1) {
             setQuantity(value)
         }
     }
-
-    // function handleUnitPriceChange(event: React.ChangeEvent<HTMLInputElement>) {
-    //     const value = Number(event.target.value)
-    //     if (!isNaN(value) && value >= 0) {
-    //         setUnitPrice(value)
-    //     }
-    // }
-
 
     return (
         <dialog open={isVisible} aria-label="Record a Sale Form">
@@ -96,13 +95,13 @@ export default function SalesInput({
                 />
 
                 <p>Sale total</p>
-                <output>₦{(quantity * unitPrice).toLocaleString()}</output>
+                <output>₦{(quantity === "" ? 0 : quantity * unitPrice).toLocaleString()}</output>
 
                 <div className="form-actions">
                     <button type="button" onClick={() => onFormVisibility(false)}>
                         Cancel
                     </button>
-                    <button type="submit" disabled={!selectedProduct || quantity > selectedProduct.stock}>
+                    <button type="submit" disabled={!selectedProduct || quantity === "" || quantity > selectedProduct.stock}>
                         Save sale
                     </button>
                 </div>

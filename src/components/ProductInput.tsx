@@ -15,7 +15,12 @@ export default function ProductInput({ onAddItem, isVisible, onFormVisibility }:
         e.preventDefault()
         onAddItem(item)
 
-        alert(`${item.stock} of "${item.name}" from "${item.manufacturer}" has been added to the inventory.`)
+        setName("")
+        setCategory("")
+        setManufacturer("")
+        setStock("")
+        setCostPrice("")
+        setSellingPrice("")
     }
 
     function handleEmptyFields() : boolean {
