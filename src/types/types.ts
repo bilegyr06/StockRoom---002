@@ -25,8 +25,7 @@ export type SaleItem = {
   quantity: number
   date: string
   unitPrice: number
-  revenue: number
-  grossProfit: number
+  unitCostAtSale: number
 }
 
 export type StoreState = {

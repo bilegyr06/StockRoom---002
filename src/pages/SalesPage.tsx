@@ -4,6 +4,7 @@ import SalesTable from "../components/SalesTable";
 import SalesInput from "../components/SalesInput";
 import { salesMetrics } from "../data/data"
 import type { SalesPageProps } from "../types/types"
+import { calculateSaleFinancials } from "../utils/sales"
 
 export default function SalesPage({ sales, inventoryItems, onAddSale }: SalesPageProps){
     const [formVisible, setFormVisible] = useState(false);
@@ -20,11 +21,12 @@ export default function SalesPage({ sales, inventoryItems, onAddSale }: SalesPag
     const filteredSales = sales.filter(
         sale => {
         if (salesSearchTerm.trim() === "") return true; 
-            [
+            const { revenue, grossProfit } = calculateSaleFinancials(sale)
+            return [
                 sale.date,
-                sale.grossProfit.toString(),
+                grossProfit.toString(),
                 sale.productName,
-                sale.revenue.toString(),
+                revenue.toString(),
                 sale.quantity.toString(),
                 sale.unitPrice.toString(),
             ].some(property => property.includes(salesSearchTerm))

@@ -8,6 +8,8 @@ import OverviewPage from "./pages/OverviewPage"
 import InventoryPage from "./pages/InventoryPage"
 import SalesPage from "./pages/SalesPage"
 
+const STORE_STORAGE_KEY = "store-v2"
+
 function storeReducer( state: StoreState, action: StoreAction) : StoreState {
   switch (action.type) {
     case "inventory/addItem":
@@ -42,6 +44,10 @@ function storeReducer( state: StoreState, action: StoreAction) : StoreState {
 }
 
 function readAndValidate(storageKey: string, fallbackState: StoreState): StoreState {
+  if (storageKey === STORE_STORAGE_KEY) {
+    localStorage.removeItem("store")
+  }
+
   const savedStore = localStorage.getItem(storageKey)
   return savedStore === null ? fallbackState : JSON.parse(savedStore)
 }
@@ -69,7 +75,7 @@ export default function App(){
     inventoryItems: initialInventoryItems,
     sales: []
   }
-  const [store, dispatch] = usePersistentReducer(storeReducer, initialState, "store")
+  const [store, dispatch] = usePersistentReducer(storeReducer, initialState, STORE_STORAGE_KEY)
   const [searchTerm, setSearchTerm] = useState("")
   const [formVisible, setFormVisible] = useState<boolean>(false)
 
@@ -91,8 +97,7 @@ export default function App(){
       quantity: quantity,
       date: new Date().getDate().toString(),
       unitPrice: unitPrice,
-      revenue: quantity * unitPrice,
-      grossProfit: (unitPrice - inventoryItem.costPrice) * quantity,
+      unitCostAtSale: inventoryItem.costPrice,
       id: uuidv4(),
     };
 
