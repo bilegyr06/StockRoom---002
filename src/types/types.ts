@@ -87,6 +87,14 @@ export type OverviewPageProps = {
   sales: SaleItem[]
 }
 
+export type InventoryPreviewProps = {
+  inventoryItems: InventoryItem[]
+}
+
+export type RecentSalesPreviewProps = {
+  sales: SaleItem[]
+}
+
 export type InventoryPageProps = {
   inventoryItems: InventoryItem[]
   stockReceipts: StockReceipt[]

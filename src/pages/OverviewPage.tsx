@@ -2,7 +2,8 @@ import MetricCard from "../components/MetricCard"
 import { overviewMetrics } from "../data/data"
 import type { OverviewPageProps } from "../types/types"
 import { calculateSalesTotals } from "../utils/sales"
-
+import InventoryPreview from "../components/InventoryPreview"
+import RecentSalesPreview from "../components/RecentSalesPreview"
 
 export default function OverviewPage({inventoryItems, sales}: OverviewPageProps){
     const salesTotals = calculateSalesTotals(sales)
@@ -35,6 +36,10 @@ export default function OverviewPage({inventoryItems, sales}: OverviewPageProps)
                     />
                 )
                 )}
+            </section>
+            <section className="overview-preview-grid" aria-label="Inventory and sales previews">
+                <InventoryPreview inventoryItems={inventoryItems} />
+                <RecentSalesPreview sales={sales} />
             </section>
         </>
     )
