@@ -4,7 +4,7 @@ import SalesTable from "../components/SalesTable";
 import SalesInput from "../components/SalesInput";
 import { salesMetrics } from "../data/data"
 import type { SalesPageProps } from "../types/types"
-import { calculateSaleFinancials } from "../utils/sales"
+import { calculateSalesTotals } from "../utils/sales"
 
 export default function SalesPage({ sales, inventoryItems, onAddSale }: SalesPageProps){
     const [formVisible, setFormVisible] = useState(false);
@@ -18,18 +18,7 @@ export default function SalesPage({ sales, inventoryItems, onAddSale }: SalesPag
         setSalesSearchTerm(event.target.value.toLowerCase());
     }
 
-    const salesTotals = sales.reduce(
-        (totals, sale) => {
-            const { revenue, grossProfit } = calculateSaleFinancials(sale)
-
-            return {
-                revenue: totals.revenue + revenue,
-                grossProfit: totals.grossProfit + grossProfit,
-                unitsSold: totals.unitsSold + sale.quantity,
-            }
-        },
-        { revenue: 0, grossProfit: 0, unitsSold: 0 }
-    )
+    const salesTotals = calculateSalesTotals(sales)
 
     const calculatedSalesMetrics = salesMetrics.map((metric) => {
         if (metric.id === 1) return { ...metric, value: salesTotals.revenue }
