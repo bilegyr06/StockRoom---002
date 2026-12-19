@@ -28,18 +28,30 @@ export type SaleItem = {
   unitCostAtSale: number
 }
 
+export type StockReceipt = {
+  id: string
+  productId: string
+  productName: string
+  quantity: number
+  unitCost: number
+  date: string
+}
+
 export type StoreState = {
   inventoryItems: InventoryItem[]
   sales: SaleItem[]
+  stockReceipts: StockReceipt[]
 }
 
 export type StoreAction =
   | { type: "inventory/addItem"; item: InventoryItem }
+  | { type: "inventory/receiveStock"; receipt: StockReceipt }
   | { type: "sales/recordSale"; sale: SaleItem }
 
 export type InventoryTableProps = {
   inventoryItems: InventoryItem[]
   searchTerm: string
+  onRestock: (item: InventoryItem) => void
 }
 
 export type MetricCardProps = {
@@ -77,6 +89,13 @@ export type InventoryPageProps = {
   isFormVisible: boolean
   onFormVisibility: (isVisible: boolean) => void
   onAddItem: (item: InventoryItem) => void
+  onRestock: (item: InventoryItem, quantity: number, unitCost: number) => void
+}
+
+export type RestockInputProps = {
+  product: InventoryItem
+  onRestock: (item: InventoryItem, quantity: number, unitCost: number) => void
+  onClose: () => void
 }
 
 export type SalesPageProps = {

@@ -2,7 +2,7 @@ import { useEffect, useReducer, useState } from "react"
 
 import { v4 as uuidv4 } from "uuid"
 import { initialInventoryItems, determineStatus } from "./data/data"
-import type { InventoryItem, SaleItem, StoreAction, StoreState } from "./types/types"
+import type { InventoryItem, SaleItem, StockReceipt, StoreAction, StoreState } from "./types/types"
 import { NavLink, Route, Routes } from "react-router-dom"
 import OverviewPage from "./pages/OverviewPage"
 import InventoryPage from "./pages/InventoryPage"
@@ -23,6 +23,38 @@ function storeReducer( state: StoreState, action: StoreAction) : StoreState {
           }
         ],
       }
+
+    case "inventory/receiveStock": {
+      const { receipt } = action
+      const product = state.inventoryItems.find((item) => item.id === receipt.productId)
+      if (!product) {
+        throw new Error(`Cannot restock unknown inventory item: ${receipt.productId}`)
+      }
+      if (!Number.isInteger(receipt.quantity) || receipt.quantity <= 0 || !Number.isFinite(receipt.unitCost) || receipt.unitCost < 0) {
+        throw new Error("Restock quantity and unit cost are invalid")
+      }
+
+      const updatedStock = product.stock + receipt.quantity
+      const weightedAverageCost = (
+        product.stock * product.costPrice + receipt.quantity * receipt.unitCost
+      ) / updatedStock
+      const updatedCostPrice = Math.round((weightedAverageCost + Number.EPSILON) * 100) / 100
+
+      return {
+        ...state,
+        stockReceipts: [...state.stockReceipts, receipt],
+        inventoryItems: state.inventoryItems.map((item) =>
+          item.id === product.id
+            ? {
+                ...item,
+                stock: updatedStock,
+                costPrice: updatedCostPrice,
+                status: determineStatus(updatedStock),
+              }
+            : item
+        ),
+      }
+    }
 
     case "sales/recordSale":
       return {
@@ -49,7 +81,14 @@ function readAndValidate(storageKey: string, fallbackState: StoreState): StoreSt
   }
 
   const savedStore = localStorage.getItem(storageKey)
-  return savedStore === null ? fallbackState : JSON.parse(savedStore)
+  if (savedStore === null) return fallbackState
+
+  const parsedStore: Partial<StoreState> = JSON.parse(savedStore)
+  return {
+    ...fallbackState,
+    ...parsedStore,
+    stockReceipts: parsedStore.stockReceipts ?? [],
+  }
 }
 
 function usePersistentReducer(    
@@ -73,7 +112,8 @@ function usePersistentReducer(
 export default function App(){
   const initialState = {
     inventoryItems: initialInventoryItems,
-    sales: []
+    sales: [],
+    stockReceipts: [],
   }
   const [store, dispatch] = usePersistentReducer(storeReducer, initialState, STORE_STORAGE_KEY)
   const [searchTerm, setSearchTerm] = useState("")
@@ -87,6 +127,22 @@ export default function App(){
     dispatch({
       type: "inventory/addItem",
       item: item
+    })
+  }
+
+  function handleRestock(item: InventoryItem, quantity: number, unitCost: number): void {
+    const receipt: StockReceipt = {
+      id: uuidv4(),
+      productId: item.id,
+      productName: item.name,
+      quantity,
+      unitCost,
+      date: new Date().toISOString(),
+    }
+
+    dispatch({
+      type: "inventory/receiveStock",
+      receipt,
     })
   }
 
@@ -141,6 +197,7 @@ export default function App(){
               isFormVisible={formVisible}
               onFormVisibility={handleFormVisibility}
               onAddItem={handleAddItem}
+              onRestock={handleRestock}
             />}
           />
           <Route path="/sales" element=

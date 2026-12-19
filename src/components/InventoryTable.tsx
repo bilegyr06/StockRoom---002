@@ -1,6 +1,6 @@
 import type { InventoryTableProps } from "../types/types"
 
-export default function InventoryTable({ inventoryItems, searchTerm }: InventoryTableProps){
+export default function InventoryTable({ inventoryItems, searchTerm, onRestock }: InventoryTableProps){
     const filteredInventory = inventoryItems.filter(
         item => {
         if (searchTerm.trim() === "") return true;
@@ -26,9 +26,10 @@ export default function InventoryTable({ inventoryItems, searchTerm }: Inventory
                         <th>Category</th>
                         <th>Manufacturer</th>
                         <th>Stock Quantity</th>
-                        <th>Cost Price</th>
+                        <th>Average Cost</th>
                         <th>Selling Price</th>
                         <th>Status</th>
+                        <th>Actions</th>
                     </tr>
                 </thead>
 
@@ -42,6 +43,7 @@ export default function InventoryTable({ inventoryItems, searchTerm }: Inventory
                             <td>{item.costPrice}</td>
                             <td>{item.sellingPrice}</td>
                             <td><span className="stock-badge" data-status={item.status}>{item.status}</span></td>
+                            <td><button type="button" onClick={() => onRestock(item)}>Restock</button></td>
                         </tr>)))
                     }
                 </tbody>

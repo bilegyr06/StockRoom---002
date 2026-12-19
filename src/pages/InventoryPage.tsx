@@ -1,9 +1,14 @@
+import { useState } from "react"
 import InventoryToolbar from "../components/InventoryToolbar"
 import ProductInput from "../components/ProductInput"
 import type { InventoryPageProps } from "../types/types"
 import InventoryTable from "../components/InventoryTable"
+import RestockInput from "../components/RestockInput"
 
-export default function InventoryPage({ inventoryItems, searchTerm, onSearch, isFormVisible, onFormVisibility, onAddItem }: InventoryPageProps) {
+export default function InventoryPage({ inventoryItems, searchTerm, onSearch, isFormVisible, onFormVisibility, onAddItem, onRestock }: InventoryPageProps) {
+    const [restockProductId, setRestockProductId] = useState<string | null>(null)
+    const restockProduct = inventoryItems.find((item) => item.id === restockProductId)
+
     return (
         <>
             <header className="page-heading">
@@ -28,7 +33,17 @@ export default function InventoryPage({ inventoryItems, searchTerm, onSearch, is
                 <InventoryTable 
                 inventoryItems={inventoryItems} 
                 searchTerm={searchTerm} 
+                onRestock={(item) => setRestockProductId(item.id)}
                 />
+
+                {restockProduct && (
+                    <RestockInput
+                        key={restockProduct.id}
+                        product={restockProduct}
+                        onRestock={onRestock}
+                        onClose={() => setRestockProductId(null)}
+                    />
+                )}
             </section> 
         </>
     )
